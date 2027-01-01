@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permanent QR — Free QR Code Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <nav id="topNav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Permanent QR home">Permanent <span>QR</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navMenu">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a class="transition-colors hover:text-teal-700" href="#generator">The generator</a>
+        <a class="transition-colors hover:text-teal-700" href="#encode">What you can encode</a>
+        <a class="transition-colors hover:text-teal-700" href="#static">Static vs dynamic</a>
+        <a class="transition-colors hover:text-teal-700" href="#faq">FAQ</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Dark mode</span>
+        </button>
+        <a class="nav-cta transition-all hover:-translate-y-0.5 hover:bg-teal-900 hover:shadow-md" href="#generator">Create a QR code</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-orb hero-orb-violet" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-citrus" aria-hidden="true"></div>
+    <div class="hero-kicker"><span class="kicker-dot"></span> Free · No signup · No expiry</div>
+    <h1 class="text-balance">QR codes that<br><em>never expire.</em></h1>
+    <p class="hero-copy">Type a link, a phone number or your Wi-Fi details, download the file and print it. The data is stored inside the code itself — no redirect service, no account, no subscription.</p>
+    <div class="hero-proof" aria-label="Permanent QR benefits">
+      <span><b>01</b> No account</span>
+      <span><b>02</b> No redirects</span>
+      <span><b>03</b> Yours to keep</span>
+    </div>
+    <div class="hero-actions">
+      <a class="button transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="#generator">Create your QR code</a>
+      <a class="button secondary transition-all hover:-translate-y-0.5 hover:border-teal-700 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="#steps">See how it works</a>
+    </div>
+  </header>
+
+  <div class="hero-media-track" id="heroMediaTrack">
+    <div class="hero-photo transition-[filter] duration-500 hover:brightness-105" id="heroMedia" role="img" aria-label="A customer scanning a QR code at a cafe"></div>
+  </div>
+
+  <section class="generator-section" id="generator">
+    <div class="container">
+      <div class="generator-grid">
+        <div class="generator-copy">
+          <h2 class="section-title">Make your QR code</h2>
+          <p class="section-lead">Choose what you are encoding, type it in, and your code appears beside it. Colour, background, size and error correction can all be adjusted before you download.</p>
+        </div>
+        <div class="generator-card shadow-sm transition-shadow hover:shadow-md">
+          <div class="field">
+            <label for="typeSelect">What are you encoding? *</label>
+            <select class="rounded-md transition-all focus:border-teal-700 focus:ring-4 focus:ring-teal-100" id="typeSelect">
+              <option value="url">Website URL</option>
+              <option value="text">Plain text</option>
+              <option value="phone">Phone number</option>
+              <option value="email">Email address</option>
+              <option value="wifi">Wi-Fi credentials</option>
+              <option value="whatsapp">WhatsApp link</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contentInput">Your content *</label>
+            <input class="rounded-md transition-all focus:border-teal-700 focus:ring-4 focus:ring-teal-100" id="contentInput" type="text" value="https://yourwebsite.com">
+          </div>
+          <div class="options-row">
+            <div class="field">
+              <label for="sizeSelect">Size</label>
+              <select class="rounded-md transition-all focus:border-teal-700 focus:ring-4 focus:ring-teal-100" id="sizeSelect">
+                <option value="240">240 px</option>
+                <option value="512">512 px</option>
+                <option value="1024">1024 px</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="levelSelect">Error correction</label>
+              <select class="rounded-md transition-all focus:border-teal-700 focus:ring-4 focus:ring-teal-100" id="levelSelect">
+                <option value="M">Medium</option>
+                <option value="L">Low</option>
+                <option value="Q">Quartile</option>
+                <option value="H">High</option>
+              </select>
+            </div>
+            <div class="field color-field">
+              <div>
+                <label for="qrColor">Code</label>
+                <input id="qrColor" type="color" value="#08736f">
+              </div>
+              <div>
+                <label for="bgColor">Background</label>
+                <input id="bgColor" type="color" value="#ffffff">
+              </div>
+            </div>
+          </div>
+          <button class="button generate-button transition-all hover:-translate-y-0.5 hover:bg-teal-900 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" id="generateBtn">Generate QR code</button>
+          <p class="privacy-note">Generated in your browser — nothing you type here is uploaded or stored.</p>
+          <div class="download-row" id="downloadRow">
+            <button class="button" id="downloadPng">Download PNG</button>
+            <button class="button secondary" id="downloadSvg">Download SVG</button>
+          </div>
+        </div>
+        <div class="preview-card">
+          <div class="qr-wrap rounded-lg ring-1 ring-slate-900/5"><canvas id="qrCanvas" width="240" height="240"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="encode-section" id="encode">
+    <div class="container">
+      <h2 class="section-title">Six things you can<br>put in a QR code</h2>
+      <p class="section-lead encode-lead">Pick what you are encoding, type it in, and the tool builds the pattern. Each one is written straight into the code — no link shortener in the middle.</p>
+      <div class="encode-grid">
+        <article class="encode-card transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg"><span class="card-tag">link</span><h3>Website URLs</h3><p>Send people to a page, a menu, a booking form or a product listing.</p></article>
+        <article class="encode-card transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg"><span class="card-tag">notes</span><h3>Plain text</h3><p>A serial number, a short instruction or a message — clear without a website.</p></article>
+        <article class="encode-card transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg"><span class="card-tag">call</span><h3>Phone numbers</h3><p>One scan starts a call. Handy on a van, poster or shop window.</p></article>
+        <article class="encode-card transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg"><span class="card-tag">mail</span><h3>Email addresses</h3><p>Opens a new message addressed to you, ready for the visitor to write.</p></article>
+        <article class="encode-card transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg"><span class="card-tag">wifi</span><h3>Wi-Fi credentials</h3><p>Guests scan to join your network instead of asking for the password.</p></article>
+        <article class="encode-card transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg"><span class="card-tag">chat</span><h3>WhatsApp links</h3><p>Opens a chat with your number, ready for orders, bookings or questions.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="comparison-section" id="static">
+    <div class="container comparison-grid">
+      <div>
+        <h2 class="section-title compact-title">Two QR codes can look identical and behave completely differently</h2>
+        <p class="section-lead">The difference is where the destination lives.</p>
+      </div>
+      <div class="comparison-table">
+        <div class="compare-cell"><strong>What differs</strong></div>
+        <div class="compare-cell static transition-colors hover:bg-teal-100"><strong>Static QR code</strong><span>What this tool makes — destination written into the code itself.</span></div>
+        <div class="compare-cell"><strong>Dynamic QR code</strong><span>What subscription services make — points at a link they control.</span></div>
+        <div class="compare-cell"><strong>How it works</strong></div>
+        <div class="compare-cell static"><span>The actual URL or text is encoded into the pattern.</span></div>
+        <div class="compare-cell"><span>A short link redirects through the provider's server.</span></div>
+        <div class="compare-cell"><strong>Where the data lives</strong></div>
+        <div class="compare-cell static"><span>Inside the code, printed with it.</span></div>
+        <div class="compare-cell"><span>On the provider's servers.</span></div>
+        <div class="compare-cell"><strong>Expiration</strong></div>
+        <div class="compare-cell static"><span><strong>Never expires.</strong></span></div>
+        <div class="compare-cell"><span>Depends on the plan or provider.</span></div>
+        <div class="compare-cell"><strong>What keeps it working</strong></div>
+        <div class="compare-cell static"><span>Only your destination staying live.</span></div>
+        <div class="compare-cell"><span>An active subscription.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="static-section">
+    <div class="container static-grid">
+      <div>
+        <h2 class="section-title compact-title">Static, by design</h2>
+        <p class="section-lead">The destination is written into the code</p>
+        <p>A static code holds the whole destination: the URL, the number, the Wi-Fi details. Nothing expires, and no company can switch it off.</p>
+        <div class="feature-list">
+          <div class="feature rounded-lg p-3 transition-colors hover:bg-white/70"><div class="feature-icon">#</div><span><strong>Everything you encode is stored in the pattern itself.</strong></span></div>
+          <div class="feature rounded-lg p-3 transition-colors hover:bg-white/70"><div class="feature-icon">↗</div><span><strong>No short link or redirect service sits in the middle.</strong></span></div>
+          <div class="feature rounded-lg p-3 transition-colors hover:bg-white/70"><div class="feature-icon">✓</div><span><strong>Nothing to renew, cancel or log back into.</strong></span></div>
+        </div>
+      </div>
+      <div class="static-visual"></div>
+    </div>
+  </section>
+
+  <section class="steps-section" id="steps">
+    <div class="container">
+      <h2 class="section-title">From link to printed<br>code in three steps</h2>
+      <div class="steps-grid">
+        <article class="rounded-xl border border-slate-200 p-6 transition-all hover:-translate-y-1 hover:border-teal-200 hover:shadow-lg"><div class="step-number">1</div><h3>Enter what to encode</h3><p>Choose URL, text, phone, email, Wi-Fi or WhatsApp, then type or paste the content.</p></article>
+        <article class="rounded-xl border border-slate-200 p-6 transition-all hover:-translate-y-1 hover:border-teal-200 hover:shadow-lg"><div class="step-number">2</div><h3>Customise and preview</h3><p>Set the QR colour, background, size and error correction level.</p></article>
+        <article class="rounded-xl border border-slate-200 p-6 transition-all hover:-translate-y-1 hover:border-teal-200 hover:shadow-lg"><div class="step-number">3</div><h3>Download the file</h3><p>Save a high-resolution PNG for screens or an SVG that scales to any size.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <h2 class="section-title">FAQ</h2>
+      <p class="section-lead">The things people usually want to check before they print a QR code.</p>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3 class="faq-question">Does the QR code ever expire?</h3>
+          <p class="faq-answer">No. The data is stored inside the code itself, so there is no account, trial or redirect link that can lapse. It keeps working for as long as the destination — your page, your number, your Wi-Fi — stays live.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-question">Is it really free?</h3>
+          <p class="faq-answer">Yes. There is no subscription, no watermark and no paid tier for higher resolution. Make as many codes as you need.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-question">Do I need an account?</h3>
+          <p class="faq-answer">No. There is nothing to sign up for and nothing to log back into. Generation happens in your browser, so what you encode is never uploaded to us or stored anywhere.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-question">Can I change the destination after I print the code?</h3>
+          <p class="faq-answer">Not with a static code — the destination is part of the code, which is exactly why it cannot be switched off later. If the link changes, make a new code and replace the old one.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-question">Which error correction level should I choose?</h3>
+          <p class="faq-answer">Error correction lets a code still scan when part of it is damaged or covered. Higher levels survive more wear but make the pattern denser. Medium is a sensible default for print; use High if the code will sit somewhere it might get scuffed or if you plan to put a logo in the middle.</p>
+        </article>
+        <article class="faq-item">
+          <h3 class="faq-question">Will it print sharp enough for a poster?</h3>
+          <p class="faq-answer">Yes. Download the SVG for signs, posters and large-format print — it is a vector file that scales to any size without blurring. The PNG export is high resolution for screens and everyday printing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Make your QR code</h2>
+    <p>Free, no signup, no expiry. It takes about a minute, and the file is yours to print.</p>
+    <a class="button transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="#generator">Create your QR code</a>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="brand">Permanent <span>QR</span></div>
+        <div class="footer-links"><a class="transition-colors hover:text-teal-700" href="#generator">The generator</a><a class="transition-colors hover:text-teal-700" href="#encode">What you can encode</a><a class="transition-colors hover:text-teal-700" href="#static">Static vs dynamic</a><a class="transition-colors hover:text-teal-700" href="#faq">FAQ</a></div>
+      </div>
+      <div class="copyright">Permanent QR. Free static QR codes that never expire.</div>
+    </div>
+  </footer>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+  <script src="script.js" defer></script>
+</body>
+</html>
