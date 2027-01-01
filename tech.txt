@@ -1,0 +1,52 @@
+# Product & Technical Spec
+
+Source: the user's project brief for the Permanent QR Code Generator.
+
+## 1. Generate QR codes
+Supported content types:
+- Website URLs
+- Plain text
+- Phone numbers
+- Email addresses
+- Wi-Fi credentials
+- WhatsApp links
+
+## 2. Customisation
+- QR code colour
+- Background colour
+- Size selection
+- Error correction level
+
+## 3. Download options
+- PNG
+- SVG
+- High-resolution QR codes
+
+## 4. Permanent QR codes
+- No expiry date
+- No subscription
+- No dependency on a third-party QR redirect service
+- QR data embedded directly in the QR code
+
+## 5. Simple interface
+- Input field
+- Generate button
+- QR code preview
+- Download button
+
+## Static vs dynamic QR codes
+
+| Type | How it works | Expiration |
+| --- | --- | --- |
+| Static QR | Stores the actual information inside the QR | Never expires |
+| Dynamic QR | Redirects through an external service | Depends on service |
+
+**Decision (user's recommendation, adopted):** build a static QR code generator. The QR code itself contains the actual URL or information, so as long as the encoded destination remains active the code keeps working.
+
+## Technical direction
+- Fully free, no login, no database, no backend
+- Built with HTML, CSS and JavaScript, with QR generation happening directly in the browser
+- No visitor data is collected or stored
+
+## Status
+- Confirmation of the free/no-backend direction and the brand name are still open — see the main brief.

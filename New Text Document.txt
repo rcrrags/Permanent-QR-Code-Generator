@@ -1,0 +1,25 @@
+# Permanent QR Code Generator
+
+## What it is
+A clean, lightweight website that generates **permanent (static) QR codes** for website URLs, plain text, phone numbers, email addresses, Wi-Fi credentials and WhatsApp links. Visitors customise colour, background, size and error correction, preview the code, and download it as a PNG or SVG — no registration, no subscription, no expiry.
+
+## Goals
+- Let anyone create a permanent QR code in seconds, with no login and no cost
+- Put the whole tool on one screen: input, generate, preview, download
+- Offer real customisation (QR colour, background colour, size, error correction) plus high-resolution PNG and SVG downloads
+- Explain plainly why a static QR never expires while a dynamic QR depends on a third-party redirect service
+- Stay completely free with no backend, database or accounts — generation happens in the browser
+
+## Target audience
+Small business owners, event organisers, teachers, community groups and everyday users who need a QR code for a link, a Wi-Fi network or contact details without paying for a subscription or handing data to a third party.
+
+## Key requirements and constraints
+- **Static QR only**: the data is embedded inside the code itself — no redirect service, no expiry as long as the destination stays live
+- Simple interface: input field, generate button, QR preview, download button
+- Supported input types: URL, plain text, phone number, email address, Wi-Fi credentials, WhatsApp link
+- Works entirely client-side (HTML, CSS and JavaScript)
+- Tone: plain, honest, no hype — the promise is permanence and privacy, not marketing gloss
+
+## Open questions to confirm
+- Confirming the recommended direction: fully free, no login, no database, no backend (built as the plan assumes this)
+- Brand name and logo: the build uses the working name "Permanent QR" until you supply one
